@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Tip calculator app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    @media (min-width:768px) {
+      .text-preset-1 {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 48px;
+        line-height: 71px;
+        letter-spacing: -1px;
+      }
+    }
+
+    .text-preset-2 {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 32px;
+      line-height: 47px;
+      letter-spacing: -0.67px;
+    }
+
+    .text-preset-3 {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 36px;
+      letter-spacing: 0px;
+    }
+
+    .text-preset-4 {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 30px;
+      letter-spacing: 0px;
+    }
+
+    .text-preset-5 {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0px;
+    }
+
+    .text-preset-6 {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 13px;
+      line-height: 19px;
+      letter-spacing: 0px;
+    }
+
+    /* Remove number input arrows */
+    input.no-spin::-webkit-outer-spin-button,
+    input.no-spin::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .selected {
+      background-color: #9FE8DF !important;
+      color: #00474B !important;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+
+  <main class="min-h-screen flex flex-col items-center justify-center bg-[#C5E4E7] p-8">
+    <header class="mb-20 text-center">
+      <img src="./images/logo.svg" alt="">
+    </header>
+
+    <section
+      class="lg:p-8 md:px-20 md:py-12 px-6 py-8 rounded-xl flex flex-col lg:flex-row gap-12 bg-white w-full lg:max-w-[920px]">
+
+      <!-- Bill Input -->
+      <div class=" flex-1 ">
+        <div class="mb-10 ">
+          <label for="bill" class="text-preset-5 text-[#5E7A7D] mb-3">
+            Bill
+          </label>
+          <div class="relative">
+            <span
+              class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9EBBBD] text-preset-3 pointer-events-none">$</span>
+            <input id="bill" type="number"
+              class="text-right pl-10 pr-4 py-4 w-full bg-[#F3F9FA] no-spin focus:outline-none focus:ring-2 focus:ring-[#26C2AE] rounded-md text-preset-4 text-[#00474B] text-preset-3"
+              placeholder="0">
+          </div>
+
+        </div>
+
+        <!-- Select Tip% -->
+        <div class="mb-10">
+          <label for="tip" class="text-preset-5 text-[#5E7A7D] mb-3">
+            Select Tip %
+          </label>
+          <div id="tip" class="grid grid-cols-3 gap-4">
+            <button data-tip="0.05"
+              class="bg-[#00474B] hover:bg-[#9FE8DF] hover:text-[#00474B] text-white text-preset-3 font-bold p-2 rounded-md">5%</button>
+            <button data-tip="0.1"
+              class="bg-[#00474B] hover:bg-[#9FE8DF] hover:text-[#00474B] text-white text-preset-3 font-bold p-2 rounded-md">10%</button>
+            <button data-tip="0.15"
+              class="bg-[#00474B] hover:bg-[#9FE8DF] hover:text-[#00474B] text-white text-preset-3 font-bold p-2 rounded-md">15%</button>
+            <button data-tip="0.25"
+              class="bg-[#00474B] hover:bg-[#9FE8DF] hover:text-[#00474B] text-white text-preset-3 font-bold p-2 rounded-md">25%</button>
+            <button data-tip="0.5"
+              class="bg-[#00474B] hover:bg-[#9FE8DF] hover:text-[#00474B] text-white text-preset-3 font-bold p-2 rounded-md">50%</button>
+            <input id="custom" type="text" placeholder="Custom"
+              class="text-center p-2 w-full bg-[#F3F9FA] no-spin focus:outline-none focus:ring-2 focus:ring-[#26C2AE] rounded-md text-preset-4 text-[#547878] text-preset-3">
+          </div>
+        </div>
+
+        <!-- Number of People -->
+        <div class="relative">
+
+          <div class="flex justify-between mb-2">
+            <label for="people" class="text-preset-5 text-[#5E7A7D] ">
+              Number of People
+            </label>
+            <span id="error-message" class="hidden text-red-500 text-preset-6">Can't be zero</span>
+          </div>
+
+          <input id="people" type="number"
+            class="text-right p-2 w-full bg-[#F3F9FA] no-spin focus:outline-none focus:ring-2 focus:ring-[#26C2AE] rounded-md text-preset-4 text-[#00474B] text-preset-3"
+            placeholder="0">
+        </div>
+
+      </div>
+
+      <!-- Reset  -->
+      <div class=" lg:w-1/2  w-full flex-1">
+        <div class="bg-[#00474B] rounded-xl lg:p-8 p-6 flex flex-col justify-between h-full  ">
+          <div class="lg:p-0 md:p-4 mb-8">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <p class="text-preset-5 text-white mb-1">Tip Amount</p>
+                <p class="text-preset-6 text-[#7F9C9E]">/ person</p>
+              </div>
+              <p id="tip-amount" class="text-preset-2 text-preset-1 text-[#26C2AE]">$0.00</p>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-preset-5 text-white mb-1">Total</p>
+                <p class="text-preset-6 text-[#7F9C9E]">/ person</p>
+              </div>
+              <p id="total-amount" class="text-preset-2 text-preset-1 text-[#26C2AE]">$0.00</p>
+            </div>
+          </div>
+
+          <button id="reset-button"
+            class=" bg-[#26C2AE] hover:bg-[#9FE8DF] hover:text-[#00474B] text-[#00474B] text-preset-3 font-bold w-full py-3 rounded-md ">
+            RESET
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+
+</body>
+
+<script>
+
+  const bill = document.getElementById('bill');
+  const people = document.getElementById('people');
+  const tips = document.querySelectorAll('#tip button');
+  const customeTip = document.getElementById('custom');
+
+  // result
+  const tipAmount = document.getElementById('tip-amount');
+  const totalAmount = document.getElementById('total-amount');
+  const resetButton = document.getElementById('reset-button');
+
+  function calculator() {
+    const billValue = parseFloat(bill.value) || 0;
+    const peopleValue = parseInt(people.value) || 1;
+
+    let tipPercent = 0;
+    if (customeTip.value) {
+      tipPercent = parseFloat(customeTip.value) / 100;
+    } else {
+      const selectTip = document.querySelector('#tip button.selected');
+      if (selectTip) {
+        tipPercent = parseFloat(selectTip.dataset.tip);
+      }
+    }
+
+    if (billValue > 0 && peopleValue > 0) {
+      const tipPerPerson = (billValue * tipPercent) / peopleValue;
+      const totalPerPerson = (billValue / peopleValue) + tipPerPerson;
+
+      tipAmount.textContent = `$${tipPerPerson.toFixed(2)}`;
+      totalAmount.textContent = `$${totalPerPerson.toFixed(2)}`;
+    } else {
+      tipAmount.textContent = '$0.00';
+      totalAmount.textContent = '$0.00';
+    }
+  }
+
+  // Error message for zero people
+  function validatePeople() {
+    const errorMessage = document.getElementById('error-message');
+    const value = parseInt(people.value);
+
+    if (!value || value === 0) {
+      errorMessage.classList.remove('hidden');
+      people.classList.add('border-2', 'border-red-500');
+      return false;
+    } else {
+      errorMessage.classList.add('hidden');
+      people.classList.remove('border-2', 'border-red-500');
+      return true;
+    }
+  }
+
+
+
+
+  // Event Listeners
+  tips.forEach(button => {
+    button.addEventListener('click', () => {
+      tips.forEach(btn => btn.classList.remove('selected'));
+      button.classList.add('selected');
+
+      customeTip.value = '';
+      calculator();
+    });
+  });
+
+  customeTip.addEventListener('input', () => {
+    tips.forEach(btn => btn.classList.remove('selected'));
+    calculator();
+  });
+
+  [bill, people].forEach(input => {
+    input.addEventListener('input', () => {
+      validatePeople();
+      calculator();
+
+    });
+  });
+
+  resetButton.addEventListener('click', () => {
+    bill.value = '';
+    people.value = '';
+    customeTip.value = '';
+    tips.forEach(btn => btn.classList.remove('selected'));
+    tipAmount.textContent = '$0.00';
+    totalAmount.textContent = '$0.00';
+  });
+
+
+
+
+</script>
+
+</html>
